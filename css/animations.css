@@ -1,0 +1,244 @@
+/* ================================================
+   KEYFRAME ANIMATIONS
+   ================================================ */
+
+/* Blinking cursor */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Floating shapes — composited (uses transform only) */
+@keyframes float-shape {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-20px) rotate(5deg); }
+    66% { transform: translateY(10px) rotate(-3deg); }
+}
+
+/* Ring rotation — composited (uses transform only) */
+@keyframes spin-slow {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Pulse dot — composited (uses transform + opacity instead of box-shadow) */
+@keyframes pulse-dot-ring {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(2.5); opacity: 0; }
+}
+
+/* Glow pulse — composited (uses opacity + transform) */
+@keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* Scroll wheel — composited (uses transform + opacity) */
+@keyframes scroll-wheel {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(8px); opacity: 0.3; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Shimmer effect — composited (uses transform) */
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Spinner — composited (uses transform) */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Navbar slide down */
+@keyframes slide-down-nav {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* ================================================
+   SCROLL-TRIGGERED ANIMATION CLASSES
+   ================================================ */
+
+/* Base state: hidden and ready to animate */
+[data-animate] {
+    opacity: 0;
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Specific start transforms */
+[data-animate="fade-up"] {
+    transform: translateY(50px);
+}
+
+[data-animate="fade-down"] {
+    transform: translateY(-50px);
+}
+
+[data-animate="fade-left"] {
+    transform: translateX(60px);
+}
+
+[data-animate="fade-right"] {
+    transform: translateX(-60px);
+}
+
+[data-animate="scale-up"] {
+    transform: scale(0.85);
+}
+
+[data-animate="zoom-in"] {
+    transform: scale(0.5);
+}
+
+/* Animated state — will-change removed since animation is done */
+[data-animate].animated {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* ================================================
+   NAV ENTRANCE
+   ================================================ */
+.navbar {
+    animation: slide-down-nav 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ================================================
+   HERO TEXT STAGGER
+   ================================================ */
+.hero-content > * {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: hero-stagger 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.hero-content > *:nth-child(1) { animation-delay: 0.2s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.35s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.5s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.65s; }
+.hero-content > *:nth-child(5) { animation-delay: 0.8s; }
+.hero-content > *:nth-child(6) { animation-delay: 0.95s; }
+
+@keyframes hero-stagger {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero visual entrance */
+.hero-visual {
+    opacity: 0;
+    transform: scale(0.8);
+    animation: hero-visual-enter 1s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+}
+
+@keyframes hero-visual-enter {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ================================================
+   CARD HOVER GLOW EFFECT
+   ================================================ */
+.skill-category::before,
+.project-card::before,
+.timeline-card::before,
+.testimonial-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: var(--accent-gradient);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity var(--transition-base);
+    filter: blur(20px);
+}
+
+.skill-category,
+.project-card,
+.timeline-card,
+.testimonial-card {
+    position: relative;
+}
+
+.skill-category:hover::before,
+.project-card:hover::before,
+.timeline-card:hover::before,
+.testimonial-card:hover::before {
+    opacity: 0.15;
+}
+
+/* ================================================
+   COMPOSITED PULSE DOT EFFECT
+   Uses a pseudo-element with transform+opacity
+   instead of animating box-shadow (non-composited)
+   ================================================ */
+.badge-dot,
+.timeline-dot {
+    position: relative;
+}
+
+.badge-dot::after,
+.timeline-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: pulse-dot-ring 2s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+.timeline-dot::after {
+    background: var(--accent-primary);
+    animation-duration: 3s;
+}
+
+/* ================================================
+   SMOOTH MOBILE MENU ANIMATION
+   ================================================ */
+@keyframes menu-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes menu-item-slide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================================
+   COUNT-UP ANIMATION HELPER
+   ================================================ */
+.stat-number.counting {
+    transition: none;
+}
+
+/* ================================================
+   SUCCESS CHECKMARK
+   ================================================ */
+@keyframes success-bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.form-success.show svg {
+    animation: success-bounce 0.6s ease-in-out;
+}
